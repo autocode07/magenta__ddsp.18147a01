@@ -49,7 +49,7 @@ def mean_difference(target, value, loss_type='L1', weights=None):
   if loss_type == 'L1':
     return tf.reduce_mean(tf.abs(difference * weights))
   elif loss_type == 'L2':
-    return tf.reduce_mean(difference**2 * weights)
+    return tf.reduce_mean(difference ** 2 * weights)
   elif loss_type == 'COSINE':
     return tf.losses.cosine_distance(target, value, weights=weights, axis=-1)
   else:
