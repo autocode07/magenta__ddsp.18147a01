@@ -61,28 +61,6 @@ def mean_difference(target, value, loss_type='L1', weights=None):
 class SpectralLoss(tfkl.Layer):
   """Multi-scale spectrogram loss."""
 
-  def __init__(self,
-               fft_sizes=(2048, 1024, 512, 256, 128, 64),
-               loss_type='L1',
-               mag_weight=1.0,
-               delta_time_weight=0.0,
-               delta_delta_time_weight=0.0,
-               delta_freq_weight=0.0,
-               delta_delta_freq_weight=0.0,
-               logmag_weight=0.0,
-               loudness_weight=0.0,
-               name='spectral_loss'):
-    super().__init__(name=name)
-    self.fft_sizes = fft_sizes
-    self.loss_type = loss_type
-    self.mag_weight = mag_weight
-    self.delta_time_weight = delta_time_weight
-    self.delta_delta_time_weight = delta_delta_time_weight
-    self.delta_freq_weight = delta_freq_weight
-    self.delta_delta_freq_weight = delta_delta_freq_weight
-    self.logmag_weight = logmag_weight
-    self.loudness_weight = loudness_weight
-
   def call(self, target_audio, audio):
 
     loss = 0.0
