@@ -72,8 +72,9 @@ def stft_np(audio, frame_size=2048, overlap=0.75, pad_end=True):
 
 @gin.register
 def compute_mag(audio, size=2048, overlap=0.75, pad_end=True):
-  mag = tf.abs(stft(audio, frame_size=size, overlap=overlap, pad_end=pad_end))
-  return tf_float32(mag)
+    """TODO: Implement this function"""
+    s = stft(audio, frame_size=size, overlap=overlap, pad_end=pad_end)
+    return tf.abs(s)
 
 
 @gin.register
